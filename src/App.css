@@ -85,6 +85,21 @@ button:hover {
   background-color: #0056b3;
 }
 
+.link-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  background: transparent;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.link-button:hover {
+  background: transparent;
+  color: #0056b3;
+  text-decoration: underline;
+}
+
 .gaurish{
    margin: 10px auto;
   margin-left: 30px;

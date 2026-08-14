@@ -2,8 +2,8 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 
-const signToken = (id) =>
-  jwt.sign({ id }, process.env.JWT_SECRET, {
+const signToken = (user) =>
+  jwt.sign({ id: user._id.toString(), email: user.email }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '1h',
   });
 
@@ -21,7 +21,7 @@ export const register = async (req, res, next) => {
     }
 
     const user = await User.create({ email: email.toLowerCase(), password });
-    const token = signToken(user._id);
+    const token = signToken(user);
 
     res.status(201).json({
       status: 'success',
@@ -52,7 +52,7 @@ export const login = async (req, res, next) => {
       throw new AppError(401, 'Invalid email or password');
     }
 
-    const token = signToken(user._id);
+    const token = signToken(user);
 
     res.status(200).json({
       status: 'success',

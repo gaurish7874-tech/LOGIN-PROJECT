@@ -1,35 +1,44 @@
-
-
- async function checkAuthToken(url, navigate) {
+async function checkAuthToken(url, navigate) {
   const token = localStorage.getItem("Token");
+
+  const redirectToLogin = () => {
+    if (typeof navigate === "function") {
+      navigate("/");
+    }
+  };
 
   if (!token) {
     alert("No token found. Please login again.");
-    navigate("/Login");
+    redirectToLogin();
     return null;
   }
 
   try {
     const res = await fetch(url, {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
+
+    const data = await res.json();
 
     if (res.status === 403 || res.status === 401) {
       localStorage.removeItem("Token");
-      alert("Session expired. Please log in again.");
-      navigate("/Login");
+      alert(data.message || "Session expired. Please log in again.");
+      redirectToLogin();
       return null;
     }
 
-    const data = await res.json();
-    return data;
+    if (!res.ok) {
+      throw new Error(data.message || "Token validation failed");
+    }
 
+    return data;
   } catch (err) {
     console.error("Token validation failed:", err.message);
-    navigate("/Login");
+    redirectToLogin();
     return null;
   }
 }
+
 export default checkAuthToken;

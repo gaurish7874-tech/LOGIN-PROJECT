@@ -14,7 +14,7 @@ function Dashboard() {
     if (token) {
       try {
         const decoded = jwtDecode(token);
-        setEmail(decoded.email);
+        setEmail(decoded.email || location.state?.email || '');
 
         // Get password from location state (passed from Login)
         if (location.state && location.state.password) {
@@ -24,15 +24,10 @@ function Dashboard() {
       } catch (err) {
         console.error("Invalid token", err);
         localStorage.removeItem('Token');
-        navigate('/Login');
+        navigate('/');
       }
     }
   }, [navigate, location.state]);
-
-  const handleLogout = () => {
-    localStorage.removeItem("Token");
-    navigate('/');
-  };
 
   return (
     <div className='div2'>

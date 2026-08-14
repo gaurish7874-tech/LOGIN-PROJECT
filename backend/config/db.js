@@ -9,5 +9,10 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
-
+// const connection = mysql.createConnection({
+//   host : "localhost",
+//   user : "root" ,
+//   database : "delta_app",
+//   password : "mysql@123"
+// })
 export default connectDB;

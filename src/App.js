@@ -22,7 +22,7 @@ function App() {
     } else {
       navigate('/');
     }
-  }, []); 
+  }, [navigate, token]); 
 
   return (
     <>
