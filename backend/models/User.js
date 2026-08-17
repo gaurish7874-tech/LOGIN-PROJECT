@@ -17,6 +17,23 @@ const userSchema = new mongoose.Schema(
       minlength: [6, 'Password must be at least 6 characters'],
       select: false,
     },
+    loginOtpHash: {
+      type: String,
+      select: false,
+    },
+    loginOtpExpiresAt: {
+      type: Date,
+      select: false,
+    },
+    loginOtpAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
+    loginOtpLastSentAt: {
+      type: Date,
+      select: false,
+    },
   },
   { timestamps: true }
 );

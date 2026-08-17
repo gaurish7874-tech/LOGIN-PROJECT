@@ -100,6 +100,12 @@ button:hover {
   text-decoration: underline;
 }
 
+.link-button:disabled {
+  color: #888;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
 .gaurish{
    margin: 10px auto;
   margin-left: 30px;
@@ -169,6 +175,12 @@ p {
 /* Error message */
 .error-msg {
   color: red;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.success-msg {
+  color: green;
   margin-top: 10px;
   font-size: 14px;
 }
